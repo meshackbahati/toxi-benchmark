@@ -4,13 +4,15 @@
 # Output: benchmarks/raw/<fw>/, benchmarks/results/*.csv, environment in
 # benchmarks/environment.txt (repo copy updated at the end).
 set -u
-export PATH="$HOME/.cargo/bin:$HOME/.config/opencode/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 KIT="$(cd "$(dirname "$0")" && pwd)"
-REPO=/home/bealthguy/.projects/programming/crates/toxi
+REPO="${TOXI_REPO:-$KIT}"   # results land here
 RAW="$REPO/benchmarks/raw"
 RES="$REPO/benchmarks/results"
-BODY=/tmp/opencode/matrix-body.json
+TMP="${TMPDIR:-/tmp}/toxi-bench"
+mkdir -p "$TMP"
+BODY="$TMP/matrix-body.json"
 QUICK=0
 [ "${1:-}" = "--quick" ] && QUICK=1
 
@@ -51,11 +53,11 @@ start_fw() { # name -> sets SRV pid, waits readiness
   local fw=$1 port=8080
   if [ "$fw" = loco-server ]; then
     cd "$KIT/servers"
-    ../target/release/loco-server start --port $port > /tmp/opencode/mx-$fw.log 2>&1 &
+    ../target/release/loco-server start --port $port > $TMP/mx-$fw.log 2>&1 &
     SRV=$!
     cd "$KIT"
   else
-    ./target/release/$fw > /tmp/opencode/mx-$fw.log 2>&1 &
+    ./target/release/$fw > $TMP/mx-$fw.log 2>&1 &
     SRV=$!
   fi
   for _ in $(seq 1 60); do

@@ -1,17 +1,16 @@
 # toxi-benchmark
 
 Benchmarks for the Toxi web framework: six-framework HTTP comparisons,
-divan microbenchmark results, and the HTTP Arena entry.
+and divan microbenchmark results.
 
 ## Layout
 
-- `servers/` — HTTP comparison servers with identical routes (Toxi,
+- `servers/`: HTTP comparison servers with identical routes (Toxi,
   Rocket, Loco, Poem, Salvo, Warp) plus the Loco config.
-- `bench.sh` — full matrix runner: build, serve, warmup, measure,
+- `bench.sh`: full matrix runner: build, serve, warmup, measure,
   per-framework CSV records.
-- `benchmark_runner.py` — JSON shootout runner with chart output.
-- `results/` — measured tables with graphs by area.
-- `frameworks/toxi/` — HTTP Arena entry (bench branch).
+- `benchmark_runner.py`: JSON shootout runner with chart output.
+- `results/`: measured tables with graphs by area.
 
 ## Running
 
@@ -38,9 +37,3 @@ GET /json, oha 30 s, 125 connections, loopback, release builds.
 ![dispatch by case](results/img/router-cases.png)
 
 Per-area tables with graphs: `results/`.
-
-## HTTP Arena
-
-The `bench` branch carries `frameworks/toxi/` (Alpine/musl Dockerfile,
-`meta.json`, arena server) for upstream submission. Track:
-[MDA2AV/HttpArena#1513](https://github.com/MDA2AV/HttpArena/pull/1513).
